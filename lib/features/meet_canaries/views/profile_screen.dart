@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import '../controllers/canary_controller.dart';
 import '../data/canary_user_model.dart';
 import '../widgets/match_badge.dart';
+import '../widgets/ui_constants.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -58,13 +59,16 @@ class ProfileScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
                         '${user.age} • ${user.countryFlag}',
                         style: theme.textTheme.titleMedium,
                       ),
-                      const Spacer(),
-                      MatchBadges(category: matchCategory, alignment: Alignment.centerRight),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: MatchBadges(category: matchCategory, alignment: Alignment.centerRight),
+                      ),
                     ],
                   ),
                   const SizedBox(height: 24),
@@ -86,7 +90,7 @@ class ProfileScreen extends StatelessWidget {
                   ElevatedButton(
                     onPressed: () {},
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF3DDC97),
+                      backgroundColor: kAccentColor,
                       foregroundColor: Colors.black,
                       minimumSize: const Size.fromHeight(52),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),

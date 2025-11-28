@@ -24,7 +24,7 @@ class MatchBadges extends StatelessWidget {
       alignment: alignment,
       child: Wrap(
         spacing: 8,
-        runSpacing: 4,
+        runSpacing: 8,
         children: badges,
       ),
     );

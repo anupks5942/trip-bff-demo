@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import '../controllers/match_controller.dart';
 import '../data/canary_user_model.dart';
 import '../views/profile_screen.dart';
+import 'ui_constants.dart';
 
 Future<void> showMatchingBottomSheet(BuildContext context, CanaryUser user) {
   final matchController = Get.find<MatchController>();
@@ -88,7 +89,7 @@ class _LoadingContent extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         CircularProgressIndicator(
-          valueColor: AlwaysStoppedAnimation<Color>(const Color(0xFF3DDC97)),
+          valueColor: const AlwaysStoppedAnimation<Color>(kAccentColor),
         ).animate(onPlay: (controller) => controller.repeat()).scale(duration: 400.ms),
         const SizedBox(height: 20),
         Text(
@@ -142,7 +143,7 @@ class _SuccessContent extends StatelessWidget {
                 Get.toNamed(ProfileScreen.routeName, arguments: user);
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF3DDC97),
+                backgroundColor: kAccentColor,
                 foregroundColor: Colors.black,
                 minimumSize: const Size.fromHeight(48),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),

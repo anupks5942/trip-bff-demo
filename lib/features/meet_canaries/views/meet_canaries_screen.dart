@@ -6,6 +6,7 @@ import '../controllers/canary_controller.dart';
 import '../widgets/canary_user_card.dart';
 import '../widgets/matching_bottom_sheet.dart';
 import '../widgets/suggested_canary_card.dart';
+import '../widgets/ui_constants.dart';
 
 class MeetCanariesScreen extends StatefulWidget {
   const MeetCanariesScreen({super.key});
@@ -37,7 +38,7 @@ class _MeetCanariesScreenState extends State<MeetCanariesScreen> {
         child: Obx(() {
           if (controller.isLoading.value) {
             return const Center(
-              child: CircularProgressIndicator(valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF3DDC97))),
+              child: CircularProgressIndicator(valueColor: AlwaysStoppedAnimation<Color>(kAccentColor)),
             );
           }
 
@@ -95,25 +96,34 @@ class _MeetCanariesScreenState extends State<MeetCanariesScreen> {
                 ),
                 const SizedBox(height: 16),
                 if (suggested.isEmpty)
-                  _EmptyMatchesPlaceholder(theme: theme)
+                  const _SuggestedEmptyState()
                 else
                   SizedBox(
                     height: 360,
                     child: ListView.separated(
                       scrollDirection: Axis.horizontal,
                       itemCount: suggested.length,
+                      padding: const EdgeInsets.only(right: 12),
                       separatorBuilder: (_, __) => const SizedBox(width: 20),
                       itemBuilder: (context, index) {
                         final user = suggested[index];
                         final category = controller.matchCategoryFor(user);
-                        return SuggestedCanaryCard(
-                          user: user,
-                          category: category,
-                          onLearnTap: () {
-                            controller.selectUser(user);
-                            showMatchingBottomSheet(context, user);
-                          },
-                        ).animate(delay: (index * 120).ms).fade(duration: 350.ms).scale(begin: const Offset(0.92, 0.92), end: const Offset(1, 1));
+                        return Animate(
+                          delay: (index * 120).ms,
+                          effects: [
+                            FadeEffect(duration: 380.ms, curve: Curves.easeOut),
+                            MoveEffect(begin: const Offset(0, 24), end: Offset.zero, duration: 420.ms, curve: Curves.easeOut),
+                            ScaleEffect(begin: const Offset(0.95, 0.95), end: const Offset(1, 1), duration: 420.ms, curve: Curves.easeOut),
+                          ],
+                          child: SuggestedCanaryCard(
+                            user: user,
+                            category: category,
+                            onLearnTap: () {
+                              controller.selectUser(user);
+                              showMatchingBottomSheet(context, user);
+                            },
+                          ),
+                        );
                       },
                     ),
                   ),
@@ -133,14 +143,21 @@ class _MeetCanariesScreenState extends State<MeetCanariesScreen> {
                     itemBuilder: (context, index) {
                       final user = users[index];
                       final category = controller.matchCategoryFor(user);
-                      return CanaryUserCard(
-                        user: user,
-                        category: category,
-                        onLearnTap: () {
-                          controller.selectUser(user);
-                          showMatchingBottomSheet(context, user);
-                        },
-                      ).animate(delay: (index * 100).ms).fade(duration: 300.ms).move(begin: const Offset(0, 14));
+                      return Animate(
+                        delay: (index * 90).ms,
+                        effects: [
+                          FadeEffect(duration: 320.ms, curve: Curves.easeOut),
+                          MoveEffect(begin: const Offset(0, 28), end: Offset.zero, duration: 360.ms, curve: Curves.easeOut),
+                        ],
+                        child: CanaryUserCard(
+                          user: user,
+                          category: category,
+                          onLearnTap: () {
+                            controller.selectUser(user);
+                            showMatchingBottomSheet(context, user);
+                          },
+                        ),
+                      );
                     },
                     separatorBuilder: (_, __) => const SizedBox(height: 20),
                     itemCount: users.length,
@@ -193,6 +210,42 @@ class _EmptyMatchesPlaceholder extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             'We will let you know once a perfect match lands.',
+            textAlign: TextAlign.center,
+            style: theme.textTheme.bodyMedium?.copyWith(color: Colors.white70),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SuggestedEmptyState extends StatelessWidget {
+  const _SuggestedEmptyState();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 40),
+      decoration: BoxDecoration(
+        color: Colors.white.withOpacity(0.03),
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: Colors.white.withOpacity(0.08)),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text('🪺', style: theme.textTheme.displayMedium),
+          const SizedBox(height: 12),
+          Text(
+            'No top canaries right now',
+            textAlign: TextAlign.center,
+            style: theme.textTheme.bodyLarge,
+          ),
+          const SizedBox(height: 8),
+          Text(
+            'Keep exploring below while we hatch fresh matches for you.',
             textAlign: TextAlign.center,
             style: theme.textTheme.bodyMedium?.copyWith(color: Colors.white70),
           ),

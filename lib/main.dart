@@ -17,7 +17,7 @@ class TripBffDemoApp extends StatelessWidget {
   Widget build(BuildContext context) {
     final base = ThemeData.dark();
     final colorScheme = ColorScheme.fromSeed(
-      seedColor: const Color(0xFF3DDC97),
+      seedColor: const Color(0xFFFEC729),
       brightness: Brightness.dark,
     );
 
@@ -38,7 +38,7 @@ class TripBffDemoApp extends StatelessWidget {
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: const Color(0xFF3DDC97),
+          backgroundColor: const Color(0xFFFEC729),
           foregroundColor: Colors.black,
           textStyle: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
