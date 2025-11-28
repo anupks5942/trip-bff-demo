@@ -38,7 +38,9 @@ class _MeetCanariesScreenState extends State<MeetCanariesScreen> {
         child: Obx(() {
           if (controller.isLoading.value) {
             return const Center(
-              child: CircularProgressIndicator(valueColor: AlwaysStoppedAnimation<Color>(kAccentColor)),
+              child: CircularProgressIndicator(
+                valueColor: AlwaysStoppedAnimation<Color>(kAccentColor),
+              ),
             );
           }
 
@@ -73,19 +75,25 @@ class _MeetCanariesScreenState extends State<MeetCanariesScreen> {
               children: [
                 Text(
                   'Meet other canaries',
-                  style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
+                  style: theme.textTheme.headlineSmall?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
                 const SizedBox(height: 6),
                 Text(
                   'Connect and help each other practice',
-                  style: theme.textTheme.bodyMedium?.copyWith(color: Colors.white70),
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: Colors.white70,
+                  ),
                 ),
                 const SizedBox(height: 24),
                 Row(
                   children: [
                     Text(
                       'Suggested matches',
-                      style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                     const Spacer(),
                     TextButton(
@@ -104,7 +112,7 @@ class _MeetCanariesScreenState extends State<MeetCanariesScreen> {
                       scrollDirection: Axis.horizontal,
                       itemCount: suggested.length,
                       padding: const EdgeInsets.only(right: 12),
-                      separatorBuilder: (_, __) => const SizedBox(width: 20),
+                      separatorBuilder: (_, _) => const SizedBox(width: 20),
                       itemBuilder: (context, index) {
                         final user = suggested[index];
                         final category = controller.matchCategoryFor(user);
@@ -112,8 +120,18 @@ class _MeetCanariesScreenState extends State<MeetCanariesScreen> {
                           delay: (index * 120).ms,
                           effects: [
                             FadeEffect(duration: 380.ms, curve: Curves.easeOut),
-                            MoveEffect(begin: const Offset(0, 24), end: Offset.zero, duration: 420.ms, curve: Curves.easeOut),
-                            ScaleEffect(begin: const Offset(0.95, 0.95), end: const Offset(1, 1), duration: 420.ms, curve: Curves.easeOut),
+                            MoveEffect(
+                              begin: const Offset(0, 24),
+                              end: Offset.zero,
+                              duration: 420.ms,
+                              curve: Curves.easeOut,
+                            ),
+                            ScaleEffect(
+                              begin: const Offset(0.95, 0.95),
+                              end: const Offset(1, 1),
+                              duration: 420.ms,
+                              curve: Curves.easeOut,
+                            ),
                           ],
                           child: SuggestedCanaryCard(
                             user: user,
@@ -131,7 +149,9 @@ class _MeetCanariesScreenState extends State<MeetCanariesScreen> {
                 Container(key: _allSectionKey),
                 Text(
                   'All canaries',
-                  style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
                 const SizedBox(height: 16),
                 if (users.isEmpty)
@@ -147,7 +167,12 @@ class _MeetCanariesScreenState extends State<MeetCanariesScreen> {
                         delay: (index * 90).ms,
                         effects: [
                           FadeEffect(duration: 320.ms, curve: Curves.easeOut),
-                          MoveEffect(begin: const Offset(0, 28), end: Offset.zero, duration: 360.ms, curve: Curves.easeOut),
+                          MoveEffect(
+                            begin: const Offset(0, 28),
+                            end: Offset.zero,
+                            duration: 360.ms,
+                            curve: Curves.easeOut,
+                          ),
                         ],
                         child: CanaryUserCard(
                           user: user,
@@ -159,7 +184,7 @@ class _MeetCanariesScreenState extends State<MeetCanariesScreen> {
                         ),
                       );
                     },
-                    separatorBuilder: (_, __) => const SizedBox(height: 20),
+                    separatorBuilder: (_, _) => const SizedBox(height: 20),
                     itemCount: users.length,
                   ),
               ],
@@ -193,9 +218,9 @@ class _EmptyMatchesPlaceholder extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 40),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.04),
+        color: Colors.white.withValues(alpha: 0.04),
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: Colors.white.withOpacity(0.06)),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -229,9 +254,9 @@ class _SuggestedEmptyState extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 40),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.03),
+        color: Colors.white.withValues(alpha: 0.03),
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: Colors.white.withOpacity(0.08)),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,

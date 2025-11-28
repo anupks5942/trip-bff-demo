@@ -22,11 +22,7 @@ class MatchBadges extends StatelessWidget {
     }
     return Align(
       alignment: alignment,
-      child: Wrap(
-        spacing: 8,
-        runSpacing: 8,
-        children: badges,
-      ),
+      child: Wrap(spacing: 8, runSpacing: 8, children: badges),
     );
   }
 
@@ -35,10 +31,12 @@ class MatchBadges extends StatelessWidget {
     final style = textStyle ?? theme.textTheme.labelMedium;
     final badgeStyle = style?.copyWith(fontWeight: FontWeight.w600);
     final List<Widget> widgets = [];
-    if (category == MatchCategory.mirror || category == MatchCategory.mirrorTwin) {
+    if (category == MatchCategory.mirror ||
+        category == MatchCategory.mirrorTwin) {
       widgets.add(_BadgeChip(label: '🪞 Mirror Canary', style: badgeStyle));
     }
-    if (category == MatchCategory.twin || category == MatchCategory.mirrorTwin) {
+    if (category == MatchCategory.twin ||
+        category == MatchCategory.mirrorTwin) {
       widgets.add(_BadgeChip(label: '👯‍♂️ Twin Canary', style: badgeStyle));
     }
     return widgets;
@@ -56,9 +54,9 @@ class _BadgeChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.1),
+        color: Colors.white.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.white.withOpacity(0.2)),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
       ),
       child: Text(label, style: style),
     );

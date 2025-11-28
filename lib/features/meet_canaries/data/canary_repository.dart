@@ -11,7 +11,8 @@ class CanaryRepository {
     name: 'Sky Canary',
     age: 25,
     countryFlag: '🇨🇦',
-    photoUrl: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=80',
+    photoUrl:
+        'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=80',
     speaks: ['English'],
     learns: ['French', 'Spanish'],
     isOnline: true,
@@ -19,5 +20,6 @@ class CanaryRepository {
 
   Future<List<CanaryUser>> getAllUsers() => _api.fetchUsers();
 
-  Future<bool> matchWithUser(String userId) => _api.createMatch(currentUser.id, userId);
+  Future<bool> matchWithUser(String userId) =>
+      _api.createMatch(currentUser.id, userId);
 }

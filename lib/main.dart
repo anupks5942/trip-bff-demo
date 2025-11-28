@@ -21,10 +21,9 @@ class TripBffDemoApp extends StatelessWidget {
       brightness: Brightness.dark,
     );
 
-    final textTheme = GoogleFonts.poppinsTextTheme(base.textTheme).apply(
-      bodyColor: Colors.white,
-      displayColor: Colors.white,
-    );
+    final textTheme = GoogleFonts.poppinsTextTheme(
+      base.textTheme,
+    ).apply(bodyColor: Colors.white, displayColor: Colors.white);
 
     final theme = base.copyWith(
       scaffoldBackgroundColor: const Color(0xFF0D0D0D),
@@ -33,15 +32,21 @@ class TripBffDemoApp extends StatelessWidget {
       appBarTheme: base.appBarTheme.copyWith(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        titleTextStyle: textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
+        titleTextStyle: textTheme.titleLarge?.copyWith(
+          fontWeight: FontWeight.w700,
+        ),
         centerTitle: false,
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: const Color(0xFFFEC729),
           foregroundColor: Colors.black,
-          textStyle: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          textStyle: textTheme.titleMedium?.copyWith(
+            fontWeight: FontWeight.w700,
+          ),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
         ),
       ),
       cardColor: const Color(0xFF1C1C1E),

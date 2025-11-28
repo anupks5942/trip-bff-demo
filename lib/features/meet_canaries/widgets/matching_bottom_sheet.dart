@@ -13,12 +13,16 @@ Future<void> showMatchingBottomSheet(BuildContext context, CanaryUser user) {
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
-    builder: (_) => _MatchingBottomSheet(user: user, matchController: matchController),
+    builder: (_) =>
+        _MatchingBottomSheet(user: user, matchController: matchController),
   );
 }
 
 class _MatchingBottomSheet extends StatefulWidget {
-  const _MatchingBottomSheet({required this.user, required this.matchController});
+  const _MatchingBottomSheet({
+    required this.user,
+    required this.matchController,
+  });
 
   final CanaryUser user;
   final MatchController matchController;
@@ -53,7 +57,9 @@ class _MatchingBottomSheetState extends State<_MatchingBottomSheet> {
     final theme = Theme.of(context);
     final radius = const Radius.circular(32);
     return Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+      padding: EdgeInsets.only(
+        bottom: MediaQuery.of(context).viewInsets.bottom,
+      ),
       child: ClipRRect(
         borderRadius: BorderRadius.only(topLeft: radius, topRight: radius),
         child: Container(
@@ -85,12 +91,16 @@ class _LoadingContent extends StatelessWidget {
       children: [
         Text(
           'Matching...',
-          style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
+          style: theme.textTheme.titleLarge?.copyWith(
+            fontWeight: FontWeight.w700,
+          ),
         ),
         const SizedBox(height: 16),
         CircularProgressIndicator(
-          valueColor: const AlwaysStoppedAnimation<Color>(kAccentColor),
-        ).animate(onPlay: (controller) => controller.repeat()).scale(duration: 400.ms),
+              valueColor: const AlwaysStoppedAnimation<Color>(kAccentColor),
+            )
+            .animate(onPlay: (controller) => controller.repeat())
+            .scale(duration: 400.ms),
         const SizedBox(height: 20),
         Text(
           'Finding the best vibe with $userName',
@@ -111,7 +121,9 @@ class _SuccessContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final title = success ? 'Yes! You matched with ${user.name} 🎉' : 'Hmm, let\'s try again later';
+    final title = success
+        ? 'Yes! You matched with ${user.name} 🎉'
+        : 'Hmm, let\'s try again later';
     final body = success
         ? 'You can now view their profile and start practicing.'
         : 'Something went off-beat. Maybe give it another go?';
@@ -119,7 +131,11 @@ class _SuccessContent extends StatelessWidget {
       key: const ValueKey('success'),
       effects: [
         FadeEffect(duration: 250.ms),
-        MoveEffect(begin: const Offset(0, 18), end: Offset.zero, duration: 300.ms),
+        MoveEffect(
+          begin: const Offset(0, 18),
+          end: Offset.zero,
+          duration: 300.ms,
+        ),
       ],
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -127,7 +143,9 @@ class _SuccessContent extends StatelessWidget {
           Text(
             title,
             textAlign: TextAlign.center,
-            style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
+            style: theme.textTheme.titleLarge?.copyWith(
+              fontWeight: FontWeight.w700,
+            ),
           ),
           const SizedBox(height: 12),
           Text(
@@ -146,7 +164,9 @@ class _SuccessContent extends StatelessWidget {
                 backgroundColor: kAccentColor,
                 foregroundColor: Colors.black,
                 minimumSize: const Size.fromHeight(48),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
+                ),
               ),
               child: Text('View Profile'),
             ),

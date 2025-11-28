@@ -42,8 +42,8 @@ class ProfileScreen extends StatelessWidget {
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
                         colors: [
-                          Colors.black.withOpacity(0.1),
-                          Colors.black.withOpacity(0.75),
+                          Colors.black.withValues(alpha: 0.1),
+                          Colors.black.withValues(alpha: 0.75),
                         ],
                       ),
                     ),
@@ -67,24 +67,38 @@ class ProfileScreen extends StatelessWidget {
                       ),
                       const SizedBox(width: 12),
                       Expanded(
-                        child: MatchBadges(category: matchCategory, alignment: Alignment.centerRight),
+                        child: MatchBadges(
+                          category: matchCategory,
+                          alignment: Alignment.centerRight,
+                        ),
                       ),
                     ],
                   ),
                   const SizedBox(height: 24),
                   _SectionLabel(label: 'Speaks'),
                   const SizedBox(height: 12),
-                  Wrap(spacing: 12, runSpacing: 12, children: _languagePills(user.speaks, theme)),
+                  Wrap(
+                    spacing: 12,
+                    runSpacing: 12,
+                    children: _languagePills(user.speaks, theme),
+                  ),
                   const SizedBox(height: 24),
                   _SectionLabel(label: 'Learns'),
                   const SizedBox(height: 12),
-                  Wrap(spacing: 12, runSpacing: 12, children: _languagePills(user.learns, theme)),
+                  Wrap(
+                    spacing: 12,
+                    runSpacing: 12,
+                    children: _languagePills(user.learns, theme),
+                  ),
                   const SizedBox(height: 32),
                   _SectionLabel(label: 'About ${user.name.split(' ').first}'),
                   const SizedBox(height: 12),
                   Text(
                     'Loves spontaneous voice notes, word games, and swapping idioms. Always up for a quick practice session after work.',
-                    style: theme.textTheme.bodyMedium?.copyWith(color: Colors.white70, height: 1.4),
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: Colors.white70,
+                      height: 1.4,
+                    ),
                   ),
                   const SizedBox(height: 36),
                   ElevatedButton(
@@ -93,7 +107,9 @@ class ProfileScreen extends StatelessWidget {
                       backgroundColor: kAccentColor,
                       foregroundColor: Colors.black,
                       minimumSize: const Size.fromHeight(52),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(18),
+                      ),
                     ),
                     child: const Text('Start learning together'),
                   ),
@@ -112,13 +128,15 @@ class ProfileScreen extends StatelessWidget {
           (language) => Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.12),
+              color: Colors.white.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(18),
-              border: Border.all(color: Colors.white.withOpacity(0.18)),
+              border: Border.all(color: Colors.white.withValues(alpha: 0.18)),
             ),
             child: Text(
               '${languageFlags[language] ?? ''} $language',
-              style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+              style: theme.textTheme.bodyMedium?.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
         )
@@ -135,7 +153,9 @@ class _SectionLabel extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       label,
-      style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+      style: Theme.of(
+        context,
+      ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
     );
   }
 }

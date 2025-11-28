@@ -42,8 +42,8 @@ class CanaryUserCard extends StatelessWidget {
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
                       colors: [
-                        Colors.black.withOpacity(0.18),
-                        Colors.black.withOpacity(0.88),
+                        Colors.black.withValues(alpha: 0.18),
+                        Colors.black.withValues(alpha: 0.88),
                       ],
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
@@ -73,17 +73,23 @@ class CanaryUserCard extends StatelessWidget {
                       const SizedBox(height: 6),
                       Text(
                         '${user.age} • ${user.countryFlag}',
-                        style: theme.textTheme.labelLarge?.copyWith(color: Colors.white70),
+                        style: theme.textTheme.labelLarge?.copyWith(
+                          color: Colors.white70,
+                        ),
                       ),
                       const Spacer(),
                       Text(
                         user.composeSpeaksLine(),
-                        style: theme.textTheme.bodyMedium?.copyWith(color: Colors.white),
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: Colors.white,
+                        ),
                       ),
                       const SizedBox(height: 6),
                       Text(
                         user.composeLearnsLine(),
-                        style: theme.textTheme.bodyMedium?.copyWith(color: Colors.white70),
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: Colors.white70,
+                        ),
                       ),
                       const SizedBox(height: 10),
                       MatchBadges(category: category),
@@ -94,7 +100,9 @@ class CanaryUserCard extends StatelessWidget {
                           backgroundColor: kAccentColor,
                           foregroundColor: Colors.black,
                           minimumSize: const Size.fromHeight(44),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16),
+                          ),
                         ),
                         child: Text('Learn with ${user.name}'),
                       ),
